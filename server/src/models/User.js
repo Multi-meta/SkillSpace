@@ -46,7 +46,10 @@ const userSchema = new mongoose.Schema({
       enum: ['mass_recruiters', 'product', 'startup', 'core', 'higher_studies']
     }
   }
-}, { timestamps: true });
+}, {
+  timestamps: true,
+  strict: true
+});
 
 userSchema.pre('save', async function hashPassword() {
   if (!this.isModified('password')) {
