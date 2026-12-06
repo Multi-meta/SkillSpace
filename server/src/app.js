@@ -25,7 +25,7 @@ app.use((req, res, next) => {
 });
 
 app.use((error, req, res, next) => {
-  let statusCode = error.statusCode || 500;
+  let statusCode = error.statusCode || error.status || 500;
   let message = error.message || 'Internal server error';
 
   if (error.code === 11000) {
