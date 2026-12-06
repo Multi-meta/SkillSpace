@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+build/
+coverage/
+dump/
+skillspace-dump/
+*.log
+.DS_Store
+.vscode
