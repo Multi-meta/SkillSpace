@@ -1,7 +1,8 @@
 const express = require('express');
 const rateLimit = require('express-rate-limit');
 const { body } = require('express-validator');
-const { register, login } = require('../controllers/authController');
+const { register, login, refresh, logout, me } = require('../controllers/authController');
+const { protect } = require('../middleware/auth');
 
 const router = express.Router();
 
@@ -39,5 +40,9 @@ router.post('/login', [
   body('email').isEmail().normalizeEmail().withMessage('A valid email is required'),
   body('password').isString().notEmpty().withMessage('Password is required')
 ], login);
+
+router.post('/refresh', refresh);
+router.post('/logout', logout);
+router.get('/me', protect, me);
 
 module.exports = router;
