@@ -5,6 +5,9 @@ const cookieParser = require('cookie-parser');
 const morgan = require('morgan');
 const authRoutes = require('./routes/authRoutes');
 const testRoutes = require('./routes/testRoutes');
+const contentRoutes = require('./routes/contentRoutes');
+const adminContentRoutes = require('./routes/adminContentRoutes');
+const meRoutes = require('./routes/meRoutes');
 const ApiError = require('./utils/ApiError');
 
 const app = express();
@@ -21,6 +24,9 @@ app.get('/api/health', (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/test', testRoutes);
+app.use('/api', contentRoutes);
+app.use('/api/admin', adminContentRoutes);
+app.use('/api/me', meRoutes);
 
 app.use((req, res, next) => {
   next(new ApiError(404, 'Route not found'));
@@ -32,7 +38,8 @@ app.use((error, req, res, next) => {
 
   if (error.code === 11000) {
     statusCode = 409;
-    message = 'Email is already registered';
+    const field = Object.keys(error.keyPattern || {})[0];
+    message = field ? `${field} already exists` : 'A record with this value already exists';
   }
 
   if (error.name === 'ValidationError') {
