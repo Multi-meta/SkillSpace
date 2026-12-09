@@ -8,6 +8,8 @@ const testRoutes = require('./routes/testRoutes');
 const contentRoutes = require('./routes/contentRoutes');
 const adminContentRoutes = require('./routes/adminContentRoutes');
 const meRoutes = require('./routes/meRoutes');
+const testSeriesRoutes = require('./routes/testSeriesRoutes');
+const adminTestRoutes = require('./routes/adminTestRoutes');
 const ApiError = require('./utils/ApiError');
 
 const app = express();
@@ -25,7 +27,9 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/test', testRoutes);
 app.use('/api', contentRoutes);
+app.use('/api/test-series', testSeriesRoutes);
 app.use('/api/admin', adminContentRoutes);
+app.use('/api/admin', adminTestRoutes);
 app.use('/api/me', meRoutes);
 
 app.use((req, res, next) => {
@@ -49,6 +53,11 @@ app.use((error, req, res, next) => {
   if (error.type === 'entity.parse.failed') {
     statusCode = 400;
     message = 'Invalid JSON body';
+  }
+
+  if (error.name === 'MulterError') {
+    statusCode = error.code === 'LIMIT_FILE_SIZE' ? 413 : 400;
+    message = error.code === 'LIMIT_FILE_SIZE' ? 'CSV file must be 1 MB or smaller' : 'Invalid file upload';
   }
 
   if (statusCode >= 500) {

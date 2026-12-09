@@ -25,3 +25,13 @@
 - Added the student profile update endpoint with branch, year, and goal validation.
 - Manually verified the Day 3 API flows in Postman, including admin/student permissions, course price rules, paid-course preview publishing, public video URL filtering, draft visibility, branch hub grouping, and profile validation.
 - Day 3 API implementation was committed as `b2ed2cb` (`Add Day 3 content APIs`) and merged into `main`.
+
+## Day 4: Test series, tests, questions, and CSV import
+
+- Added TestSeries, Test, and Question Mongoose models with validation for categories, access, prices in paise, options, and test settings.
+- Added admin-only test series CRUD and publish/unpublish endpoints, test CRUD, and question CRUD supporting one or multiple questions.
+- Added public test series filtering and detail endpoints. Public details return test summaries and question counts without question text, options, explanations, or answers.
+- Added CSV question import with Multer memory storage and a 1 MB limit, using `csv-parse`; added the six-row sample CSV with one deliberately invalid correct-answer value.
+- Manually checked the admin content flow, student write permissions, CSV import and invalid-row reporting, paid-series preview publishing rule, public details, and the no-file-on-disk behavior in Postman. A filesystem search under `server` found no uploaded `questions.csv`.
+- Published the manual-check GATE series and confirmed its public detail response contains test summaries and counts without question data.
+- Manual test data note: repeated POST requests created duplicate test records, and the sample CSV was imported twice, leaving 10 imported questions on one test. The preview test exists but currently has 0 questions; add sample questions before treating it as a usable student sample test.

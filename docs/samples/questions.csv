@@ -1,0 +1,7 @@
+text,optionA,optionB,optionC,optionD,correct,explanation,topic
+"What is the time complexity of binary search on a sorted array?",O(n),O(log n),O(n log n),O(1),B,"Each step halves the remaining search space.",algorithms
+"Which data structure follows FIFO order?",Stack,Queue,Tree,Graph,B,"A queue removes the earliest inserted item first.",data-structures
+"What does CPU stand for?",Central Processing Unit,Computer Personal Unit,Central Program Utility,Core Processing User,A,"CPU means Central Processing Unit.",computer-organization
+"Which layer routes packets between networks?",Physical,Data Link,Network,Application,C,"The network layer handles logical addressing and routing.",networking
+"Which SQL command retrieves rows from a table?",INSERT,SELECT,UPDATE,DELETE,B,"SELECT reads data from tables.",databases
+"Choose the valid JavaScript primitive type.",Integer,Float,Character,Boolean,X,"Boolean is a JavaScript primitive type.",programming
