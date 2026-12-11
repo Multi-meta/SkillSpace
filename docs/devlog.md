@@ -35,3 +35,11 @@
 - Manually checked the admin content flow, student write permissions, CSV import and invalid-row reporting, paid-series preview publishing rule, public details, and the no-file-on-disk behavior in Postman. A filesystem search under `server` found no uploaded `questions.csv`.
 - Published the manual-check GATE series and confirmed its public detail response contains test summaries and counts without question data.
 - Manual test data note: repeated POST requests created duplicate test records, and the sample CSV was imported twice, leaving 10 imported questions on one test. The preview test exists but currently has 0 questions; add sample questions before treating it as a usable student sample test.
+
+## Day 5: Access engine and enrollments
+
+- Added the Pass and Enrollment models, including paise pricing, rule-based coverage, expiry, and a unique student/item enrollment index.
+- Added a centralized access service for admin, free content, direct enrollments, Pass coverage, preview lessons, and preview tests.
+- Added admin Pass CRUD and public Pass listing, details, coverage summaries, and Pass discovery for courses and test series.
+- Added free enrollment, student enrollment listing, item access lookup, and course lesson access responses that omit video URLs for locked lessons.
+- Ran the access test suite and manually checked the Day 5 flows in Postman and MongoDB Compass, including guest/student lesson visibility, repeat free enrollment, access lookup, Pass coverage and expiry, and Pass discovery.
