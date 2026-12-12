@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SkillSpace Razorpay Test</title></head>
+<body>
+  <h1>SkillSpace test payment</h1>
+  <p>Click Pay to open Razorpay Checkout. Copy the values shown after a successful payment into Postman.</p>
+  <button id="pay">Pay with Razorpay test mode</button>
+  <pre id="result">Waiting for payment…</pre>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const orderId = params.get('orderId');
+    const keyId = params.get('keyId');
+    const amount = Number(params.get('amount'));
+    const currency = params.get('currency') || 'INR';
+    const output = document.getElementById('result');
+    document.getElementById('pay').addEventListener('click', () => {
+      if (!orderId || !keyId || !Number.isSafeInteger(amount) || amount <= 0) {
+        output.textContent = 'Missing or invalid orderId, keyId, or amount query parameter.';
+        return;
+      }
+      const checkout = new Razorpay({
+        key: keyId, order_id: orderId, amount, currency, name: 'SkillSpace',
+        description: 'Sample project payment',
+        handler: (response) => {
+          output.textContent = JSON.stringify({
+            razorpay_order_id: response.razorpay_order_id,
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_signature: response.razorpay_signature
+          }, null, 2);
+        },
+        modal: { ondismiss: () => { output.textContent = 'Checkout closed without payment.'; } }
+      });
+      checkout.open();
+    });
+  </script>
+</body>
+</html>

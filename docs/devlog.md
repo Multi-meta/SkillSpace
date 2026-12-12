@@ -43,3 +43,12 @@
 - Added admin Pass CRUD and public Pass listing, details, coverage summaries, and Pass discovery for courses and test series.
 - Added free enrollment, student enrollment listing, item access lookup, and course lesson access responses that omit video URLs for locked lessons.
 - Ran the access test suite and manually checked the Day 5 flows in Postman and MongoDB Compass, including guest/student lesson visibility, repeat free enrollment, access lookup, Pass coverage and expiry, and Pass discovery.
+
+## Day 6: Razorpay test payments
+
+- Added the Payment model and Razorpay SDK configuration. The server requires a test Key ID (`rzp_test_`) and reads credentials from environment variables; `.env.example` documents the Key ID, Key Secret, and optional webhook secret.
+- Added student-only order creation for published paid courses, test series, and Passes. The order amount comes from the database in paise, and students who already have access are rejected.
+- Added payment signature verification using HMAC SHA-256 and `crypto.timingSafeEqual`. Successful verification marks the payment paid and creates an idempotent paid enrollment; Pass enrollments expire after the configured validity period.
+- Added `GET /api/payments/my` and a local Razorpay Checkout test page at `docs/razorpay-test.html`.
+- Manually completed course and Pass test-mode payment flows, checked successful and repeated verification, invalid-signature rejection, Pass expiry and covered-item access, and confirmed the real credentials remain in the ignored, untracked `server/.env` file.
+- Fixed the verify route signature validator to accept 64-character SHA-256 hex signatures, and updated payment history item lookup to resolve the lowercase API item types to the registered Mongoose models.
