@@ -6,6 +6,7 @@ const TestSeries = require('../models/TestSeries');
 const Lesson = require('../models/Lesson');
 const Branch = require('../models/Branch');
 const ApiError = require('../utils/ApiError');
+const logAction = require('../services/audit.service');
 const { getAccess, passCoversItem } = require('../services/access.service');
 const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 const models = { course: Course, testSeries: TestSeries };
@@ -28,8 +29,8 @@ exports.getPass = wrap(async (req, res) => {
   res.json({ pass: { ...pass, summary: await coverSummary(pass) } });
 });
 exports.adminPasses = wrap(async (req, res) => res.json({ passes: await Pass.find().sort({ order: 1, createdAt: -1 }) }));
-exports.createPass = wrap(async (req, res) => { const pass = await Pass.create(req.body); res.status(201).json({ pass }); });
-exports.updatePass = wrap(async (req, res) => { const pass = await Pass.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true }); if (!pass) throw new ApiError(404, 'Pass not found'); res.json({ pass }); });
+exports.createPass = wrap(async (req, res) => { const pass = await Pass.create(req.body); await logAction({ actor: req.user.id, action: 'pass.created', entityType: 'Pass', entityId: pass._id }); res.status(201).json({ pass }); });
+exports.updatePass = wrap(async (req, res) => { const pass = await Pass.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true }); if (!pass) throw new ApiError(404, 'Pass not found'); await logAction({ actor: req.user.id, action: 'pass.changed', entityType: 'Pass', entityId: pass._id }); res.json({ pass }); });
 exports.deletePass = wrap(async (req, res) => { const pass = await Pass.findByIdAndDelete(req.params.id); if (!pass) throw new ApiError(404, 'Pass not found'); res.json({ message: 'Pass deleted' }); });
 exports.enrollFree = wrap(async (req, res) => {
   const { itemType, itemId } = req.body;

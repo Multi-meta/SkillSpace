@@ -6,6 +6,7 @@ const TestSeries = require('../models/TestSeries');
 const Test = require('../models/Test');
 const Question = require('../models/Question');
 const ApiError = require('../utils/ApiError');
+const logAction = require('../services/audit.service');
 
 const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 const isId = (id) => mongoose.Types.ObjectId.isValid(id);
@@ -104,12 +105,14 @@ exports.publishSeries = wrap(async (req, res) => {
   if (series.accessType === 'paid' && !(await Test.exists({ series: series._id, isPreview: true }))) throw new ApiError(400, 'A paid test series needs at least one preview test before it can be published');
   series.status = 'published';
   await series.save();
+  await logAction({ actor: req.user.id, action: 'content.published', entityType: 'TestSeries', entityId: series._id });
   res.json({ series });
 });
 
 exports.unpublishSeries = wrap(async (req, res) => {
   const series = await TestSeries.findByIdAndUpdate(req.params.id, { status: 'draft' }, { new: true, runValidators: true });
   if (!series) throw new ApiError(404, 'Test series not found');
+  await logAction({ actor: req.user.id, action: 'content.unpublished', entityType: 'TestSeries', entityId: series._id });
   res.json({ series });
 });
 

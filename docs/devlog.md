@@ -52,3 +52,13 @@
 - Added `GET /api/payments/my` and a local Razorpay Checkout test page at `docs/razorpay-test.html`.
 - Manually completed course and Pass test-mode payment flows, checked successful and repeated verification, invalid-signature rejection, Pass expiry and covered-item access, and confirmed the real credentials remain in the ignored, untracked `server/.env` file.
 - Fixed the verify route signature validator to accept 64-character SHA-256 hex signatures, and updated payment history item lookup to resolve the lowercase API item types to the registered Mongoose models.
+
+## Day 7: Webhooks, admin sales, and user management
+
+- Added `POST /api/payments/webhook` before JSON body parsing. It validates the raw-body HMAC SHA-256 signature using `RAZORPAY_WEBHOOK_SECRET`, processes captured/paid events through the idempotent payment service, and marks created payments failed for `payment.failed` events.
+- Hardened payment completion so webhook retries can recover enrollment creation if an earlier attempt stopped after payment was marked paid. Paid payments are audited.
+- Added admin payment listing with status/date filters and pagination, sales statistics (revenue in paise, paid payment count, users by branch, enrollment counts, active Pass enrollments, and top-selling items), paginated/searchable user listing, and a block/unblock endpoint.
+- Added the AuditLog model/helper and audit events for content publish/unpublish, Pass creation/changes, user block/unblock, and paid payments.
+- Updated auth middleware to check the current user status in MongoDB on protected requests, so blocking a user also rejects already-issued access tokens. Blocked users are not treated as authenticated by optional-auth routes.
+- Added `scripts/signWebhook.js` for generating a local test signature. Configured a local-only webhook secret in the ignored `server/.env` and created `server/webhook.json` for the manual `payment.captured` Postman check; no Razorpay Dashboard webhook was configured.
+- Manually verified valid webhook enrollment without calling `/verify`, duplicate webhook delivery, bad-signature rejection, blocked-user login/API behavior, admin stats, and audit log entries in MongoDB Compass. JavaScript syntax checks passed.

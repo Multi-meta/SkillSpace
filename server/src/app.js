@@ -12,12 +12,14 @@ const testSeriesRoutes = require('./routes/testSeriesRoutes');
 const adminTestRoutes = require('./routes/adminTestRoutes');
 const accessRoutes = require('./routes/accessRoutes');
 const paymentRoutes = require('./routes/paymentRoutes');
+const adminRoutes = require('./routes/adminRoutes');
 const ApiError = require('./utils/ApiError');
 
 const app = express();
 
 app.use(helmet());
 app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
+app.post('/api/payments/webhook', express.raw({ type: 'application/json' }), require('./controllers/paymentController').webhook);
 app.use(express.json());
 app.use(cookieParser());
 app.use(morgan('dev'));
@@ -32,6 +34,7 @@ app.use('/api', contentRoutes);
 app.use('/api/test-series', testSeriesRoutes);
 app.use('/api/admin', adminContentRoutes);
 app.use('/api/admin', adminTestRoutes);
+app.use('/api/admin', adminRoutes);
 app.use('/api/me', meRoutes);
 app.use('/api', accessRoutes);
 app.use('/api/payments', paymentRoutes);

@@ -1,11 +1,24 @@
 const Enrollment = require('../models/Enrollment');
+const logAction = require('./audit.service');
 
 async function markPaidAndEnroll(payment, paymentId) {
-  if (payment.status === 'paid') return payment;
-
-  payment.status = 'paid';
-  payment.razorpayPaymentId = paymentId;
-  await payment.save();
+  let becamePaid = false;
+  if (payment.status !== 'paid') {
+    const updated = await payment.constructor.findOneAndUpdate(
+      { _id: payment._id, status: { $ne: 'paid' } },
+      { $set: { status: 'paid', razorpayPaymentId: paymentId } },
+      { new: true, runValidators: true }
+    );
+    if (updated) {
+      becamePaid = true;
+      payment = updated;
+    } else {
+      payment = await payment.constructor.findById(payment._id);
+      if (!payment || payment.razorpayPaymentId !== paymentId) throw new Error('Payment does not match this order');
+    }
+  } else if (payment.razorpayPaymentId && payment.razorpayPaymentId !== paymentId) {
+    throw new Error('Payment does not match this order');
+  }
 
   const isPass = payment.itemType === 'pass';
   let expiresAt = null;
@@ -25,6 +38,7 @@ async function markPaidAndEnroll(payment, paymentId) {
   } catch (error) {
     if (error.code !== 11000) throw error;
   }
+  if (becamePaid) await logAction({ action: 'payment.paid', entityType: 'Payment', entityId: payment._id, meta: { student: payment.student, itemType: payment.itemType, item: payment.item, amountPaise: payment.amount } });
   return payment;
 }
 

@@ -4,6 +4,7 @@ const Course = require('../models/Course');
 const Lesson = require('../models/Lesson');
 const User = require('../models/User');
 const ApiError = require('../utils/ApiError');
+const logAction = require('../services/audit.service');
 
 const categories = ['academics', 'placement', 'gate', 'psu', 'bridge'];
 const goals = ['mass_recruiters', 'product', 'startup', 'core', 'higher_studies'];
@@ -116,12 +117,14 @@ exports.publishCourse = wrap(async (req, res) => {
   }
   course.status = 'published';
   await course.save();
+  await logAction({ actor: req.user.id, action: 'content.published', entityType: 'Course', entityId: course._id });
   res.json({ course });
 });
 
 exports.unpublishCourse = wrap(async (req, res) => {
   const course = await Course.findByIdAndUpdate(req.params.id, { status: 'draft' }, { new: true, runValidators: true });
   if (!course) throw new ApiError(404, 'Course not found');
+  await logAction({ actor: req.user.id, action: 'content.unpublished', entityType: 'Course', entityId: course._id });
   res.json({ course });
 });
 

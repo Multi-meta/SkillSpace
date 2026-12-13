@@ -1,4 +1,5 @@
 const jwt = require('jsonwebtoken');
+const User = require('../models/User');
 const ApiError = require('../utils/ApiError');
 
 function readUser(req) {
@@ -15,17 +16,30 @@ function readUser(req) {
   }
 }
 
-function protect(req, res, next) {
+async function protect(req, res, next) {
   const user = readUser(req);
   if (!user) return next(new ApiError(401, 'Authentication required'));
-  req.user = user;
-  next();
+  try {
+    const currentUser = await User.findById(user.id).select('role status');
+    if (!currentUser) return next(new ApiError(401, 'Authentication required'));
+    if (currentUser.status === 'blocked') return next(new ApiError(403, 'Your account is blocked'));
+    req.user = { id: currentUser._id.toString(), role: currentUser.role };
+    return next();
+  } catch (error) {
+    return next(error);
+  }
 }
 
-function optionalAuth(req, res, next) {
+async function optionalAuth(req, res, next) {
   const user = readUser(req);
-  if (user) req.user = user;
-  next();
+  if (!user) return next();
+  try {
+    const currentUser = await User.findById(user.id).select('role status');
+    if (currentUser && currentUser.status !== 'blocked') req.user = { id: currentUser._id.toString(), role: currentUser.role };
+    return next();
+  } catch (error) {
+    return next(error);
+  }
 }
 
 function allowRoles(...roles) {
