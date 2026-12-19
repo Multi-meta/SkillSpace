@@ -118,7 +118,7 @@ exports.unpublishSeries = wrap(async (req, res) => {
 
 exports.createTest = wrap(async (req, res) => {
   if (!isId(req.body.series) || !(await TestSeries.exists({ _id: req.body.series }))) throw new ApiError(400, 'series must be an existing TestSeries id');
-  const test = await Test.create({ series: req.body.series, title: req.body.title, durationMinutes: req.body.durationMinutes, marksPerQuestion: req.body.marksPerQuestion, negativeMarks: req.body.negativeMarks, allowedAttempts: req.body.allowedAttempts, order: req.body.order, isPreview: req.body.isPreview });
+  const test = await Test.create({ series: req.body.series, createdBy: req.user.id, title: req.body.title, durationMinutes: req.body.durationMinutes, marksPerQuestion: req.body.marksPerQuestion, negativeMarks: req.body.negativeMarks, allowedAttempts: req.body.allowedAttempts, order: req.body.order, isPreview: req.body.isPreview });
   res.status(201).json({ test });
 });
 exports.updateTest = wrap(async (req, res) => {

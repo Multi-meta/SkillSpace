@@ -62,3 +62,11 @@
 - Updated auth middleware to check the current user status in MongoDB on protected requests, so blocking a user also rejects already-issued access tokens. Blocked users are not treated as authenticated by optional-auth routes.
 - Added `scripts/signWebhook.js` for generating a local test signature. Configured a local-only webhook secret in the ignored `server/.env` and created `server/webhook.json` for the manual `payment.captured` Postman check; no Razorpay Dashboard webhook was configured.
 - Manually verified valid webhook enrollment without calling `/verify`, duplicate webhook delivery, bad-signature rejection, blocked-user login/API behavior, admin stats, and audit log entries in MongoDB Compass. JavaScript syntax checks passed.
+
+## Day 8: Timed test attempts and scoring
+
+- Added the Attempt model with unique student/test/attempt-number and test/score indexes, shuffled question order, saved answers, timer fields, result counts, and tab-switch count.
+- Added student endpoints to view test metadata, start or resume an attempt, save/update/clear an answer, submit idempotently, and view an attempt. The server sets start/end times, applies a five-second submit grace period, performs lazy expiry, and calculates the score from saved answers.
+- Added a pure scoring service and Jest cases for all-correct, negative marking, unanswered, and mixed results (12 correct, 5 wrong, 3 unanswered scores 43).
+- Kept correct options and explanations out of active attempts. Finished results are visible to the attempt owner, admins, and the recorded test creator; a different student is denied. New tests record their creator when created through the admin API.
+- Manually exercised the attempt flow in Postman and verified student/admin/different-student result access. All 14 Jest tests passed.
