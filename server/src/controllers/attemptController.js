@@ -6,6 +6,8 @@ const Attempt = require('../models/Attempt');
 const { canTakeTest } = require('../services/access.service');
 const { calculateScore } = require('../services/score.service');
 const ApiError = require('../utils/ApiError');
+const cache = require('../utils/cache');
+const { recordMistakes } = require('../services/mistake.service');
 
 const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 const validId = (id) => mongoose.Types.ObjectId.isValid(id);
@@ -37,6 +39,8 @@ async function scoreAttempt(attempt, status, now = new Date()) {
   attempt.submittedAt = now;
   attempt.timeTakenSec = Math.max(0, Math.min(Math.floor((now - attempt.startedAt) / 1000), Math.floor((attempt.endsAt - attempt.startedAt) / 1000)));
   await attempt.save();
+  await recordMistakes(attempt);
+  cache.clear(`leaderboard:${attempt.test}`);
   return attempt;
 }
 
@@ -148,6 +152,45 @@ exports.getAttempt = wrap(async (req, res) => {
   if (attempt.status === 'in_progress') return res.json({ attemptId: attempt._id, status: attempt.status, endsAt: attempt.endsAt, serverTime: new Date(), questions, answers: attempt.answers.map((a) => ({ question: a.question, selectedOption: a.selectedOption })) });
   const answers = new Map(attempt.answers.map((a) => [String(a.question), a.selectedOption]));
   return res.json({ attemptId: attempt._id, status: attempt.status, score: attempt.score, correct: attempt.correct, wrong: attempt.wrong, unanswered: attempt.unanswered, submittedAt: attempt.submittedAt, timeTakenSec: attempt.timeTakenSec, questions: questions.map((q) => ({ _id: q._id, text: q.text, options: q.options, myAnswer: answers.has(String(q._id)) ? answers.get(String(q._id)) : null, correctOption: q.correctOption, explanation: q.explanation })) });
+});
+
+exports.leaderboard = wrap(async (req, res) => {
+  const { test, series } = await loadTest(req.params.id);
+  await assertAccess(req.user, test, series);
+  const key = `leaderboard:${test._id}`;
+  let rows = cache.get(key);
+  if (!rows) {
+    rows = await Attempt.aggregate([
+      { $match: { test: test._id, status: { $in: ['submitted', 'expired'] } } },
+      { $sort: { score: -1, timeTakenSec: 1, submittedAt: 1, _id: 1 } },
+      { $group: { _id: '$student', score: { $first: '$score' }, timeTakenSec: { $first: '$timeTakenSec' } } },
+      { $sort: { score: -1, timeTakenSec: 1, _id: 1 } },
+      { $limit: 20 },
+      { $lookup: { from: 'users', localField: '_id', foreignField: '_id', as: 'student' } },
+      { $unwind: '$student' },
+      { $project: { _id: 0, studentId: '$_id', name: '$student.name', score: 1, timeTakenSec: 1 } }
+    ]);
+    rows = cache.set(key, rows);
+  }
+  let own = rows.find((row) => String(row.studentId) === String(req.user.id));
+  if (!own) {
+    const best = await Attempt.aggregate([
+      { $match: { test: test._id, student: new mongoose.Types.ObjectId(req.user.id), status: { $in: ['submitted', 'expired'] } } },
+      { $sort: { score: -1, timeTakenSec: 1 } }, { $limit: 1 },
+      { $project: { _id: 0, score: 1, timeTakenSec: 1 } }
+    ]);
+    if (best.length) {
+      const rankCount = await Attempt.aggregate([
+        { $match: { test: test._id, status: { $in: ['submitted', 'expired'] } } },
+        { $sort: { score: -1, timeTakenSec: 1 } },
+        { $group: { _id: '$student', score: { $first: '$score' }, timeTakenSec: { $first: '$timeTakenSec' } } },
+        { $match: { $or: [{ score: { $gt: best[0].score } }, { score: best[0].score, timeTakenSec: { $lt: best[0].timeTakenSec } }] } },
+        { $count: 'count' }
+      ]);
+      own = { studentId: req.user.id, name: 'You', ...best[0], rank: (rankCount[0]?.count || 0) + 1 };
+    }
+  }
+  res.json({ leaderboard: rows.map((row, i) => ({ rank: i + 1, name: row.name, score: row.score, timeTakenSec: row.timeTakenSec })), own: own ? { rank: own.rank || rows.findIndex((r) => String(r.studentId) === String(req.user.id)) + 1, score: own.score, timeTakenSec: own.timeTakenSec } : null });
 });
 
 exports.finishIfExpired = finishIfExpired;

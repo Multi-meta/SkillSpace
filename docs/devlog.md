@@ -70,3 +70,11 @@
 - Added a pure scoring service and Jest cases for all-correct, negative marking, unanswered, and mixed results (12 correct, 5 wrong, 3 unanswered scores 43).
 - Kept correct options and explanations out of active attempts. Finished results are visible to the attempt owner, admins, and the recorded test creator; a different student is denied. New tests record their creator when created through the admin API.
 - Manually exercised the attempt flow in Postman and verified student/admin/different-student result access. All 14 Jest tests passed.
+
+## Day 9: Leaderboards, progress, analytics, and mistake notebook
+
+- Added a 15-second in-memory leaderboard cache and a test leaderboard that keeps each student's best finished attempt, orders by score and time, returns the top 20 without email addresses, and includes the requesting student's rank and score.
+- Added admin test analytics for finished attempt counts and score statistics, plus per-question accuracy using answer unwind and question lookup.
+- Added the Progress model and student endpoints to mark accessible lessons complete, read course completion percentage, and save the last lesson.
+- Added student topic analytics across finished attempts and a MistakeNote model/service with paginated filtering and reviewed-status updates.
+- Manually exercised attempts with two student accounts and checked leaderboard results, admin analytics, course progress, and topic analytics in Postman. The mistakes endpoint returned an empty list despite wrong answers; mistake recording needs a fresh-attempt check before marking that flow verified.

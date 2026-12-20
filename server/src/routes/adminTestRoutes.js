@@ -4,6 +4,7 @@ const { body, param, query } = require('express-validator');
 const { protect, allowRoles } = require('../middleware/auth');
 const validate = require('../middleware/validateRequest');
 const controller = require('../controllers/testContentController');
+const learningController = require('../controllers/learningController');
 const router = express.Router();
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 1024 * 1024, files: 1 } });
 const categories = ['academics', 'placement', 'gate', 'psu'];
@@ -28,4 +29,5 @@ router.post('/questions', [...questionFields, body('test').exists().isMongoId(),
 router.put('/questions/:id', [param('id').isMongoId(), ...questionFields, validate], controller.updateQuestion);
 router.delete('/questions/:id', [param('id').isMongoId(), validate], controller.deleteQuestion);
 router.post('/tests/:id/questions/import', [param('id').isMongoId(), validate], upload.single('file'), controller.importQuestions);
+router.get('/tests/:id/analytics', [param('id').isMongoId(), validate], learningController.testAnalytics);
 module.exports = router;

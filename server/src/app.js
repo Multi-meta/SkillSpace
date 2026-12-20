@@ -14,6 +14,7 @@ const accessRoutes = require('./routes/accessRoutes');
 const paymentRoutes = require('./routes/paymentRoutes');
 const attemptRoutes = require('./routes/attemptRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const learningRoutes = require('./routes/learningRoutes');
 const ApiError = require('./utils/ApiError');
 
 const app = express();
@@ -40,6 +41,7 @@ app.use('/api/me', meRoutes);
 app.use('/api', accessRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api', attemptRoutes);
+app.use('/api', learningRoutes);
 
 app.use((req, res, next) => {
   next(new ApiError(404, 'Route not found'));

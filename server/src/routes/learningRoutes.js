@@ -1,0 +1,13 @@
+const express = require('express');
+const { param, query, body } = require('express-validator');
+const { protect, allowRoles } = require('../middleware/auth');
+const validate = require('../middleware/validateRequest');
+const controller = require('../controllers/learningController');
+const router = express.Router();
+router.post('/lessons/:id/complete', protect, allowRoles('student'), [param('id').isMongoId(), validate], controller.completeLesson);
+router.get('/courses/:slug/progress', protect, allowRoles('student'), [param('slug').matches(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), validate], controller.getProgress);
+router.put('/courses/:slug/last-lesson', protect, allowRoles('student'), [param('slug').matches(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), body('lessonId').isMongoId(), validate], controller.setLastLesson);
+router.get('/me/analytics/topics', protect, allowRoles('student'), controller.topicAnalytics);
+router.get('/me/mistakes', protect, allowRoles('student'), [query('topic').optional().isString().trim().isLength({ min: 1, max: 100 }), query('reviewed').optional().isIn(['true', 'false']), query('page').optional().isInt({ min: 1 }), query('limit').optional().isInt({ min: 1, max: 100 }), validate], controller.listMistakes);
+router.patch('/me/mistakes/:id/reviewed', protect, allowRoles('student'), [param('id').isMongoId(), body('reviewed').isBoolean(), validate], controller.toggleReviewed);
+module.exports = router;
