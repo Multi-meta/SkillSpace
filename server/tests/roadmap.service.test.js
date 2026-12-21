@@ -1,0 +1,20 @@
+jest.mock('../src/models/Branch', () => ({ findOne: jest.fn() }));
+jest.mock('../src/models/Course', () => ({ find: jest.fn() }));
+jest.mock('../src/models/TestSeries', () => ({ find: jest.fn() }));
+jest.mock('../src/models/Progress', () => ({ find: jest.fn() }));
+jest.mock('../src/models/Lesson', () => ({ countDocuments: jest.fn() }));
+jest.mock('../src/services/access.service', () => ({ getAccess: jest.fn() }));
+const Branch = require('../src/models/Branch');
+const Course = require('../src/models/Course');
+const TestSeries = require('../src/models/TestSeries');
+const Progress = require('../src/models/Progress');
+const Lesson = require('../src/models/Lesson');
+const { getAccess } = require('../src/services/access.service');
+const { buildRoadmap, matches, phaseFor } = require('../src/services/roadmap.service');
+const id = (n) => n.toString(16).padStart(24, '0');
+function queryResult(value) { return { populate: () => ({ lean: async () => value }) }; }
+beforeEach(() => { jest.clearAllMocks(); Branch.findOne.mockReturnValue({ select: () => ({ lean: async () => ({ slug: 'ece', name: 'ECE' }) }) }); Course.find.mockReturnValue(queryResult([])); TestSeries.find.mockReturnValue(queryResult([])); Progress.find.mockReturnValue({ lean: async () => [] }); Lesson.countDocuments.mockResolvedValue(0); getAccess.mockResolvedValue({ allowed: false, reason: 'none' }); });
+test('matches common and branch-specific items plus year and goal filters', () => { expect(matches({ branch: null, yearFrom: 1, yearTo: 2, goals: [] }, 'ece', 2, 'core')).toBe(true); expect(matches({ branch: { slug: 'cse' } }, 'ece', 2, 'core')).toBe(false); expect(matches({ yearFrom: 3, yearTo: 4 }, 'ece', 2, 'core')).toBe(false); expect(matches({ goals: ['product'] }, 'ece', 2, 'core')).toBe(false); });
+test('places bridge skills in Skills and omits GATE for placement goals', () => { expect(phaseFor({ category: 'academics' }, 'product')).toBe(0); expect(phaseFor({ category: 'placement' }, 'product')).toBe(2); expect(phaseFor({ category: 'gate' }, 'product')).toBe(-1); expect(phaseFor({ category: 'bridge' }, 'core')).toBe(1); expect(phaseFor({ category: 'gate', tags: ['skills'] }, 'core')).toBe(1); });
+test('returns common and matching branch items ordered in phases', async () => { const items = [{ _id: id(1), slug: 'common', title: 'Common', category: 'academics', branch: null, accessType: 'free', price: 0, order: 2, goals: [], tags: [] }, { _id: id(2), slug: 'local', title: 'Local', category: 'bridge', branch: { slug: 'ece' }, accessType: 'free', price: 0, order: 1, goals: [], tags: ['skills'] }]; Course.find.mockReturnValue(queryResult(items)); const result = await buildRoadmap({ branch: 'ece', year: 2, goal: 'product' }); expect(result.map((p) => p.title)).toEqual(['Foundation', 'Skills']); expect(result[1].items[0].slug).toBe('local'); expect(result[0].items[0].label).toBe('Start now'); });
+test('marks inaccessible paid content Unlock and owned pass content Owned', async () => { Course.find.mockReturnValue(queryResult([{ _id: id(3), slug: 'paid', title: 'Paid', category: 'placement', branch: null, accessType: 'paid', price: 1200, order: 1, goals: [], tags: [] }])); getAccess.mockResolvedValue({ allowed: true, reason: 'pass' }); const result = await buildRoadmap({ branch: 'ece', year: 2, goal: 'mass_recruiters', user: { id: id(9) } }); expect(result[0].items[0].label).toBe('Owned'); getAccess.mockResolvedValue({ allowed: false, reason: 'none' }); const locked = await buildRoadmap({ branch: 'ece', year: 2, goal: 'mass_recruiters' }); expect(locked[0].items[0].label).toBe('Unlock'); });

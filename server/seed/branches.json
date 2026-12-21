@@ -1,0 +1,4 @@
+[
+  { "name": "Computer Science", "slug": "computer-science", "code": "CSE", "status": "live", "order": 1 },
+  { "name": "Electronics and Communication", "slug": "electronics", "code": "ECE", "status": "live", "order": 2 }
+]

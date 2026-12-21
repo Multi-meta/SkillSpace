@@ -20,10 +20,10 @@ async function protect(req, res, next) {
   const user = readUser(req);
   if (!user) return next(new ApiError(401, 'Authentication required'));
   try {
-    const currentUser = await User.findById(user.id).select('role status');
+    const currentUser = await User.findById(user.id).select('role status profile');
     if (!currentUser) return next(new ApiError(401, 'Authentication required'));
     if (currentUser.status === 'blocked') return next(new ApiError(403, 'Your account is blocked'));
-    req.user = { id: currentUser._id.toString(), role: currentUser.role };
+    req.user = { id: currentUser._id.toString(), role: currentUser.role, profile: currentUser.profile };
     return next();
   } catch (error) {
     return next(error);
@@ -34,8 +34,8 @@ async function optionalAuth(req, res, next) {
   const user = readUser(req);
   if (!user) return next();
   try {
-    const currentUser = await User.findById(user.id).select('role status');
-    if (currentUser && currentUser.status !== 'blocked') req.user = { id: currentUser._id.toString(), role: currentUser.role };
+    const currentUser = await User.findById(user.id).select('role status profile');
+    if (currentUser && currentUser.status !== 'blocked') req.user = { id: currentUser._id.toString(), role: currentUser.role, profile: currentUser.profile };
     return next();
   } catch (error) {
     return next(error);

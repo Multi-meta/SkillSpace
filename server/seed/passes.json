@@ -1,0 +1,3 @@
+[
+  { "name": "Sample Placement Pass", "slug": "sample-placement-pass", "description": "Sample placement access.", "price": 49900, "validityDays": 30, "rules": [{ "category": "placement" }], "status": "published", "order": 1 }
+]

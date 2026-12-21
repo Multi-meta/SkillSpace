@@ -1,0 +1,4 @@
+{
+  "title": "Sample Placement Aptitude Series", "slug": "sample-placement-aptitude", "description": "Sample placement practice.", "branch": null, "category": "placement", "accessType": "paid", "price": 9900, "tags": ["aptitude"], "companyTags": ["sample-company"], "yearFrom": 2, "yearTo": 4, "goals": ["mass_recruiters"], "order": 1, "status": "published",
+  "tests": [{ "title": "Sample Aptitude Test", "durationMinutes": 10, "marksPerQuestion": 4, "negativeMarks": 1, "allowedAttempts": 1, "order": 1, "isPreview": true, "questions": [{ "text": "Sample: What is 2 + 2?", "options": ["2", "3", "4", "5"], "correctOption": 2, "explanation": "Sample answer explanation.", "topic": "arithmetic", "difficulty": "easy" }] }]
+}

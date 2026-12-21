@@ -78,3 +78,11 @@
 - Added the Progress model and student endpoints to mark accessible lessons complete, read course completion percentage, and save the last lesson.
 - Added student topic analytics across finished attempts and a MistakeNote model/service with paginated filtering and reviewed-status updates.
 - Manually exercised attempts with two student accounts and checked leaderboard results, admin analytics, course progress, and topic analytics in Postman. The mistakes endpoint returned an empty list despite wrong answers; mistake recording needs a fresh-attempt check before marking that flow verified.
+
+## Day 10: Roadmap, company tracks, and content seeding
+
+- Added `GET /api/roadmap` with optional authentication, student profile defaults, branch/year/goal filtering, ordered Foundation, Skills, Placement prep, and GATE/PSU phases, access-based labels, and course progress percentages.
+- Added company track endpoints for distinct company tags and their published courses and test series.
+- Added an idempotent JSON content seed script for branches, passes, courses/lessons, and test series/tests/questions, plus sample seed files and `seed:content` / `seed:reset` npm scripts. Reset targets content collections only.
+- Updated optional authentication to load student profile values. Fixed free roadmap items to show `Start now` and corrected the roadmap phase test for skills tags.
+- Ran the Jest suite: all 18 tests across 3 suites passed. Manually checked a roadmap response using student profile defaults; it returned the expected Year 2 ECE reason and the expected free/paid labels.

@@ -8,6 +8,8 @@
     "dev": "nodemon server.js",
     "start": "node server.js",
     "seed:admin": "node scripts/seedAdmin.js",
+    "seed:content": "node scripts/seedContent.js",
+    "seed:reset": "node scripts/seedContent.js --reset",
     "test": "jest --runInBand"
   },
   "dependencies": {
