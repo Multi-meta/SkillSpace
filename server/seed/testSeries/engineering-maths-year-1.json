@@ -1,0 +1,16 @@
+{
+  "title": "Sample Engineering Maths Year 1 Quiz Series", "slug": "sample-engineering-maths-year-1", "description": "Sample/demo free Year 1 engineering mathematics quiz questions for practice.",
+  "branch": null, "category": "academics", "accessType": "free", "price": 0, "tags": ["mathematics", "year-1"], "companyTags": [], "yearFrom": 1, "yearTo": 1, "goals": [], "order": 1, "status": "published",
+  "tests": [{ "title": "Sample Engineering Maths Quiz", "durationMinutes": 20, "marksPerQuestion": 1, "negativeMarks": 0, "allowedAttempts": 1, "order": 1, "isPreview": false, "questions": [
+    { "text": "What is the derivative of x² with respect to x?", "options": ["x", "2x", "2", "x³/3"], "correctOption": 1, "explanation": "By the power rule, d(x²)/dx = 2x.", "topic": "calculus", "difficulty": "easy" },
+    { "text": "What is the integral of 1 with respect to x?", "options": ["1", "x + C", "x² + C", "0"], "correctOption": 1, "explanation": "An antiderivative of 1 is x, with arbitrary constant C.", "topic": "calculus", "difficulty": "easy" },
+    { "text": "What is the determinant of the matrix [[1, 2], [3, 4]]?", "options": ["-2", "2", "10", "-10"], "correctOption": 0, "explanation": "The determinant is 1×4 - 2×3 = -2.", "topic": "linear-algebra", "difficulty": "easy" },
+    { "text": "What is the mean of 2, 4, and 6?", "options": ["3", "4", "5", "6"], "correctOption": 1, "explanation": "The mean is (2 + 4 + 6)/3 = 4.", "topic": "statistics", "difficulty": "easy" },
+    { "text": "What is the value of sin(π/2) when the angle is in radians?", "options": ["0", "1/2", "1", "-1"], "correctOption": 2, "explanation": "The sine of π/2 radians is 1.", "topic": "trigonometry", "difficulty": "easy" },
+    { "text": "What is the solution of 2x + 3 = 11?", "options": ["x = 3", "x = 4", "x = 5", "x = 7"], "correctOption": 1, "explanation": "Subtracting 3 gives 2x = 8, so x = 4.", "topic": "algebra", "difficulty": "easy" },
+    { "text": "What is the magnitude of the vector (3, 4)?", "options": ["1", "5", "7", "25"], "correctOption": 1, "explanation": "Its magnitude is √(3² + 4²) = 5.", "topic": "vectors", "difficulty": "easy" },
+    { "text": "What is the derivative of sin(x) with respect to x?", "options": ["cos(x)", "-cos(x)", "sin(x)", "-sin(x)"], "correctOption": 0, "explanation": "The derivative of sin(x) is cos(x).", "topic": "calculus", "difficulty": "easy" },
+    { "text": "What is the probability of getting a head on one toss of a fair coin?", "options": ["0", "1/4", "1/2", "1"], "correctOption": 2, "explanation": "A fair coin has two equally likely outcomes, one of which is heads.", "topic": "probability", "difficulty": "easy" },
+    { "text": "What is the sum of the first five positive integers?", "options": ["10", "15", "20", "25"], "correctOption": 1, "explanation": "1 + 2 + 3 + 4 + 5 = 15.", "topic": "arithmetic", "difficulty": "easy" }
+  ] }]
+}

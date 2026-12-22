@@ -1,0 +1,126 @@
+[
+  {
+    "title": "Circuits",
+    "slug": "ece-circuits",
+    "description": "Sample content covering foundational electrical circuits for Electronics and Communication students.",
+    "branch": "ece", "category": "academics", "accessType": "free", "price": 0,
+    "yearFrom": 1, "yearTo": 2, "goals": [], "tags": ["circuits", "electronics"], "companyTags": [], "order": 1, "status": "published",
+    "lessons": [
+      { "title": "Circuit Elements and Ohm's Law", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Review voltage, current, and resistance. Apply Ohm's law to a simple circuit.", "durationMin": 8, "order": 1, "isPreview": false },
+      { "title": "Kirchhoff's Laws", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Identify nodes and loops in a circuit. Use Kirchhoff's laws to form equations.", "durationMin": 9, "order": 2, "isPreview": false },
+      { "title": "Basic Circuit Analysis", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Compare series and parallel networks. Solve a sample network using equivalent resistance.", "durationMin": 10, "order": 3, "isPreview": false }
+    ]
+  },
+  {
+    "title": "Digital Electronics",
+    "slug": "ece-digital-electronics",
+    "description": "Sample content introducing digital logic and sequential circuits for Electronics and Communication students.",
+    "branch": "ece", "category": "academics", "accessType": "free", "price": 0,
+    "yearFrom": 1, "yearTo": 2, "goals": [], "tags": ["digital-electronics", "logic-design"], "companyTags": [], "order": 2, "status": "published",
+    "lessons": [
+      { "title": "Number Systems and Codes", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Convert values between binary and decimal. Practice representing values with common codes.", "durationMin": 8, "order": 1, "isPreview": false },
+      { "title": "Boolean Algebra and Logic Gates", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Recognize the basic logic gate operations. Simplify a Boolean expression with identities.", "durationMin": 9, "order": 2, "isPreview": false },
+      { "title": "Combinational and Sequential Logic", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Distinguish combinational logic from sequential logic. Identify how a flip-flop stores a bit.", "durationMin": 10, "order": 3, "isPreview": false }
+    ]
+  },
+  {
+    "title": "Analog Electronics",
+    "slug": "ece-analog-electronics",
+    "description": "Sample content introducing semiconductor devices and analog circuits for Electronics and Communication students.",
+    "branch": "ece", "category": "academics", "accessType": "free", "price": 0,
+    "yearFrom": 2, "yearTo": 3, "goals": [], "tags": ["analog-electronics", "semiconductors"], "companyTags": [], "order": 3, "status": "published",
+    "lessons": [
+      { "title": "Diode Fundamentals", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Describe forward and reverse bias in a diode. Read a simple diode characteristic curve.", "durationMin": 8, "order": 1, "isPreview": false },
+      { "title": "BJT Operating Regions", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Name the cutoff, active, and saturation regions. Relate transistor bias to its operating region.", "durationMin": 9, "order": 2, "isPreview": false },
+      { "title": "Small Signal Amplifiers", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Identify the parts of a common emitter amplifier. Explain how a small input signal is amplified.", "durationMin": 10, "order": 3, "isPreview": false }
+    ]
+  },
+  {
+    "title": "Signals and Systems",
+    "slug": "ece-signals-and-systems",
+    "description": "Sample content introducing signals, system properties, and convolution for Electronics and Communication students.",
+    "branch": "ece", "category": "academics", "accessType": "free", "price": 0,
+    "yearFrom": 2, "yearTo": 3, "goals": [], "tags": ["signals", "systems"], "companyTags": [], "order": 4, "status": "published",
+    "lessons": [
+      { "title": "Continuous and Discrete Signals", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Compare continuous-time and discrete-time signals. Sketch a basic shifted signal.", "durationMin": 8, "order": 1, "isPreview": false },
+      { "title": "Linear Time Invariant Systems", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Test a system for linearity and time invariance. Give a simple example of a system response.", "durationMin": 9, "order": 2, "isPreview": false },
+      { "title": "Convolution Basics", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Describe convolution as a way to find system output. Work through a short discrete example.", "durationMin": 10, "order": 3, "isPreview": false }
+    ]
+  },
+  {
+    "title": "Electromagnetic Theory",
+    "slug": "ece-electromagnetic-theory",
+    "description": "Sample content introducing electromagnetic fields and wave propagation for Electronics and Communication students.",
+    "branch": "ece", "category": "academics", "accessType": "free", "price": 0,
+    "yearFrom": 2, "yearTo": 3, "goals": [], "tags": ["electromagnetics", "fields"], "companyTags": [], "order": 5, "status": "published",
+    "lessons": [
+      { "title": "Electric Fields and Potential", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Define electric field and electric potential. Relate potential difference to work per unit charge.", "durationMin": 8, "order": 1, "isPreview": false },
+      { "title": "Magnetic Fields", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Describe magnetic flux density and field direction. Apply a basic magnetic field relation.", "durationMin": 9, "order": 2, "isPreview": false },
+      { "title": "Electromagnetic Wave Propagation", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Describe how changing fields support wave propagation. Identify wavelength and frequency in a wave.", "durationMin": 10, "order": 3, "isPreview": false }
+    ]
+  },
+  {
+    "title": "Communication Systems",
+    "slug": "ece-communication-systems",
+    "description": "Sample content introducing modulation and digital communication concepts for Electronics and Communication students.",
+    "branch": "ece", "category": "academics", "accessType": "free", "price": 0,
+    "yearFrom": 2, "yearTo": 4, "goals": [], "tags": ["communications", "modulation"], "companyTags": [], "order": 6, "status": "published",
+    "lessons": [
+      { "title": "Communication System Blocks", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Name the basic blocks in a communication system. Trace a message from source to receiver.", "durationMin": 8, "order": 1, "isPreview": false },
+      { "title": "Amplitude and Frequency Modulation", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Compare amplitude and frequency modulation. Identify the carrier and message signals.", "durationMin": 9, "order": 2, "isPreview": false },
+      { "title": "Digital Communication Basics", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Describe the purpose of sampling and quantization. Recognize a basic digital modulation scheme.", "durationMin": 10, "order": 3, "isPreview": false }
+    ]
+  },
+  {
+    "title": "VLSI Design Basics",
+    "slug": "ece-vlsi-design-basics",
+    "description": "Sample content introducing CMOS logic and a basic digital design flow for placement preparation.",
+    "branch": "ece", "category": "placement", "accessType": "paid", "price": 49900,
+    "yearFrom": 3, "yearTo": 4, "goals": ["product", "core"], "tags": ["vlsi", "interview"], "companyTags": [], "order": 7, "status": "published",
+    "lessons": [
+      { "title": "VLSI Design Flow Overview", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Preview the main stages of a digital design flow. Connect specification, implementation, and verification.", "durationMin": 8, "order": 1, "isPreview": true },
+      { "title": "CMOS Logic Fundamentals", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Describe how CMOS transistors form an inverter. Compare pull-up and pull-down networks.", "durationMin": 9, "order": 2, "isPreview": false },
+      { "title": "Timing and Constraints", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Define setup and hold time at a high level. Explain why timing constraints guide implementation.", "durationMin": 10, "order": 3, "isPreview": false },
+      { "title": "Sample VLSI Interview Topics", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Review common introductory VLSI concepts. Practice explaining one design trade-off clearly.", "durationMin": 10, "order": 4, "isPreview": false }
+    ]
+  },
+  {
+    "title": "Embedded Systems",
+    "slug": "ece-embedded-systems",
+    "description": "Sample content introducing microcontrollers, firmware, and peripheral interfaces for placement preparation.",
+    "branch": "ece", "category": "placement", "accessType": "paid", "price": 69900,
+    "yearFrom": 3, "yearTo": 4, "goals": ["product", "core"], "tags": ["embedded", "microcontrollers"], "companyTags": [], "order": 8, "status": "published",
+    "lessons": [
+      { "title": "Embedded Systems Overview", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Preview the parts of a basic embedded system. Distinguish hardware responsibilities from firmware tasks.", "durationMin": 8, "order": 1, "isPreview": true },
+      { "title": "Microcontroller Peripherals", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Identify common microcontroller peripherals. Match a timer or ADC to a simple use case.", "durationMin": 9, "order": 2, "isPreview": false },
+      { "title": "Interrupts and Timers", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Explain how an interrupt signals an event. Describe one task suited to a hardware timer.", "durationMin": 10, "order": 3, "isPreview": false },
+      { "title": "Firmware Debugging Basics", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Use a repeatable approach to isolate a firmware fault. Record observations before changing code.", "durationMin": 10, "order": 4, "isPreview": false }
+    ]
+  },
+  {
+    "title": "IoT Projects",
+    "slug": "ece-iot-projects",
+    "description": "Sample content outlining an educational IoT prototype using sensors, connectivity, and a simple data flow.",
+    "branch": "ece", "category": "placement", "accessType": "paid", "price": 79900,
+    "yearFrom": 3, "yearTo": 4, "goals": ["startup", "product"], "tags": ["iot", "projects"], "companyTags": [], "order": 9, "status": "published",
+    "lessons": [
+      { "title": "IoT Architecture Overview", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Preview the device, network, and application layers. Trace sample sensor data through the system.", "durationMin": 8, "order": 1, "isPreview": true },
+      { "title": "Sensors and Microcontroller Setup", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Choose a sensor for a simple monitoring task. Outline safe wiring and data collection steps.", "durationMin": 9, "order": 2, "isPreview": false },
+      { "title": "Connectivity and Messaging", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Compare common device connectivity options. Describe how a message can carry a sensor reading.", "durationMin": 10, "order": 3, "isPreview": false },
+      { "title": "Build a Sample IoT Dashboard", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Plan a small dashboard for recent readings. Label sample values and show their units clearly.", "durationMin": 10, "order": 4, "isPreview": false }
+    ]
+  },
+  {
+    "title": "BHEL Sample PSU Preparation Track",
+    "slug": "ece-bhel-sample-psu-track",
+    "description": "Sample content for a PSU preparation track using BHEL as a company tag for demo filtering; it does not represent a BHEL partnership or recruitment guidance.",
+    "branch": "ece", "category": "psu", "accessType": "paid", "price": 99900,
+    "yearFrom": 3, "yearTo": 4, "goals": ["core", "higher_studies"], "tags": ["psu", "core-electronics"], "companyTags": ["bhel"], "order": 10, "status": "published",
+    "lessons": [
+      { "title": "Sample PSU Technical Track Overview", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Preview the topics included in this demo track. Use the outline to plan a sample revision session.", "durationMin": 8, "order": 1, "isPreview": true },
+      { "title": "Core Electronics Revision Plan", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Group core subjects into manageable revision blocks. Use practice questions to check recall.", "durationMin": 9, "order": 2, "isPreview": false },
+      { "title": "Sample Technical Problem Practice", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Read each problem and identify the relevant concept. Review the reasoning after attempting a solution.", "durationMin": 10, "order": 3, "isPreview": false },
+      { "title": "Sample Interview Preparation", "videoUrl": "https://www.youtube.com/watch?v=YE7VzlLtp-4", "notes": "Practice concise explanations of fundamental concepts. Treat this demo lesson as general preparation only.", "durationMin": 10, "order": 4, "isPreview": false }
+    ]
+  }
+]

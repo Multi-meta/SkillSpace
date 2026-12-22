@@ -30,14 +30,17 @@ async function run() {
   for (const data of read(path.join(root, 'branches.json'))) { const result = await upsert(Branch, data); if (result.created) summary.branches++; }
   for (const data of read(path.join(root, 'passes.json'))) { const result = await upsert(Pass, data); if (result.created) summary.passes++; }
   for (const file of files(path.join(root, 'courses'))) {
-    const data = read(file); const branch = data.branch ? await Branch.findOne({ slug: data.branch }).select('_id') : null;
-    if (data.branch && !branch) throw new Error(`Unknown branch ${data.branch} in ${file}`);
-    const { lessons = [], ...fields } = data; fields.branch = branch?._id || null;
-    const { doc, created } = await upsert(Course, fields);
-    await Lesson.deleteMany({ course: doc._id });
-    for (const lesson of lessons) await Lesson.create({ ...lesson, course: doc._id });
-    if (created) summary.courses++;
-    summary.lessons += lessons.length;
+    const records = read(file);
+    for (const data of Array.isArray(records) ? records : [records]) {
+      const branch = data.branch ? await Branch.findOne({ slug: data.branch }).select('_id') : null;
+      if (data.branch && !branch) throw new Error(`Unknown branch ${data.branch} in ${file}`);
+      const { lessons = [], ...fields } = data; fields.branch = branch?._id || null;
+      const { doc, created } = await upsert(Course, fields);
+      await Lesson.deleteMany({ course: doc._id });
+      for (const lesson of lessons) await Lesson.create({ ...lesson, course: doc._id });
+      if (created) summary.courses++;
+      summary.lessons += lessons.length;
+    }
   }
   for (const file of files(path.join(root, 'testSeries'))) {
     const data = read(file); const branch = data.branch ? await Branch.findOne({ slug: data.branch }).select('_id') : null;

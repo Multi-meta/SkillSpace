@@ -86,3 +86,11 @@
 - Added an idempotent JSON content seed script for branches, passes, courses/lessons, and test series/tests/questions, plus sample seed files and `seed:content` / `seed:reset` npm scripts. Reset targets content collections only.
 - Updated optional authentication to load student profile values. Fixed free roadmap items to show `Start now` and corrected the roadmap phase test for skills tags.
 - Ran the Jest suite: all 18 tests across 3 suites passed. Manually checked a roadmap response using student profile defaults; it returned the expected Year 2 ECE reason and the expected free/paid labels.
+
+## Day 11: Sample branches, passes, courses, and quizzes
+
+- Added eight ordered branch records with live and coming-soon statuses, short icon keys, and clearly sample/demo descriptions. Added the Placement Pass, GATE Advanced Pass, and PSU Pass with the requested paise prices, 365-day validity, and access rules.
+- Added six free ECE academic courses and four paid ECE placement/PSU courses, with lessons, preview flags, sample descriptions, and a BHEL company tag used for demo filtering. Lesson video links use one shared open-licensed demo video URL.
+- Added a paid ECE GATE series with two 10-question tests and a free preview test, a CSE GATE series with two 10-question tests, and three free 10-question academic quiz series. Questions have four options, answer indexes, explanations, and topic tags.
+- Updated the content seed script to accept course seed files containing either one course object or an array of course objects. Updated the existing sample CSE course to reference the new `cse` branch slug.
+- Seeded the local MongoDB database successfully. Confirmed the branch, pass, ECE course, and test-series listings through the API in Postman.

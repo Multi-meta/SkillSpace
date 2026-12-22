@@ -1,3 +1,32 @@
 [
-  { "name": "Sample Placement Pass", "slug": "sample-placement-pass", "description": "Sample placement access.", "price": 49900, "validityDays": 30, "rules": [{ "category": "placement" }], "status": "published", "order": 1 }
+  {
+    "name": "Placement Pass",
+    "slug": "placement-pass",
+    "description": "Sample/demo access pass for SkillSpace placement preparation content. This demo pass is shown for project testing only and makes no claim of real placements, outcomes, or company partnerships.",
+    "price": 99900,
+    "validityDays": 365,
+    "rules": [{ "category": "placement" }],
+    "status": "published",
+    "order": 1
+  },
+  {
+    "name": "GATE Advanced Pass",
+    "slug": "gate-advanced-pass",
+    "description": "Sample/demo access pass for advanced GATE preparation content in this project. All included materials are illustrative sample content and do not represent official GATE guidance or results.",
+    "price": 79900,
+    "validityDays": 365,
+    "rules": [{ "category": "gate" }],
+    "status": "published",
+    "order": 2
+  },
+  {
+    "name": "PSU Pass",
+    "slug": "psu-pass",
+    "description": "Sample/demo access pass for GATE and PSU preparation content, including sample interview-tagged materials. This project content is illustrative and does not claim official guidance, recruitment outcomes, or partnerships.",
+    "price": 119900,
+    "validityDays": 365,
+    "rules": [{ "category": "gate" }, { "category": "psu" }, { "tag": "interview" }],
+    "status": "published",
+    "order": 3
+  }
 ]

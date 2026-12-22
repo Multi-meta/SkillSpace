@@ -1,4 +1,26 @@
 {
-  "title": "Sample Programming Foundations", "slug": "sample-programming-foundations", "description": "Sample free foundations course.", "branch": "computer-science", "category": "academics", "accessType": "free", "price": 0, "yearFrom": 1, "yearTo": 2, "goals": [], "tags": ["programming", "skills"], "companyTags": [], "order": 1, "status": "published",
-  "lessons": [{ "title": "Sample: Variables and Types", "videoUrl": "https://example.com/sample-preview", "notes": "Replace with your own sample notes.", "durationMin": 5, "order": 1, "isPreview": true }]
+  "title": "Sample Programming Foundations",
+  "slug": "sample-programming-foundations",
+  "description": "Sample free foundations course.",
+  "branch": "cse",
+  "category": "academics",
+  "accessType": "free",
+  "price": 0,
+  "yearFrom": 1,
+  "yearTo": 2,
+  "goals": [],
+  "tags": ["programming", "skills"],
+  "companyTags": [],
+  "order": 1,
+  "status": "published",
+  "lessons": [
+    {
+      "title": "Sample: Variables and Types",
+      "videoUrl": "https://example.com/sample-preview",
+      "notes": "Replace with your own sample notes.",
+      "durationMin": 5,
+      "order": 1,
+      "isPreview": true
+    }
+  ]
 }

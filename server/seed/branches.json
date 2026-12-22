@@ -1,4 +1,10 @@
 [
-  { "name": "Computer Science", "slug": "computer-science", "code": "CSE", "status": "live", "order": 1 },
-  { "name": "Electronics and Communication", "slug": "electronics", "code": "ECE", "status": "live", "order": 2 }
+  { "name": "Computer Science and IT", "slug": "cse", "code": "CSE", "description": "Demo branch hub for sample Computer Science and IT academic and preparation content.", "status": "live", "order": 1, "icon": "code" },
+  { "name": "Electronics and Communication", "slug": "ece", "code": "ECE", "description": "Demo branch hub for sample Electronics and Communication academic and preparation content.", "status": "live", "order": 2, "icon": "cpu" },
+  { "name": "Electrical", "slug": "ee", "code": "EE", "description": "Demo branch hub for sample Electrical academic and preparation content.", "status": "live", "order": 3, "icon": "bolt" },
+  { "name": "Mechanical", "slug": "me", "code": "ME", "description": "Demo branch hub for sample Mechanical academic and preparation content.", "status": "live", "order": 4, "icon": "gear" },
+  { "name": "Civil", "slug": "ce", "code": "CE", "description": "Demo branch hub for sample Civil academic and preparation content.", "status": "live", "order": 5, "icon": "building" },
+  { "name": "Chemical", "slug": "chem", "code": "CHEM", "description": "Demo branch hub planned for sample Chemical academic and preparation content.", "status": "coming_soon", "order": 6, "icon": "flask" },
+  { "name": "Automobile and Aerospace", "slug": "auto-aero", "code": "AUTO-AERO", "description": "Demo branch hub planned for sample Automobile and Aerospace academic and preparation content.", "status": "coming_soon", "order": 7, "icon": "plane" },
+  { "name": "Instrumentation and Biotech and others", "slug": "others", "code": "OTHERS", "description": "Demo branch hub planned for sample Instrumentation, Biotech, and other branch content.", "status": "coming_soon", "order": 8, "icon": "atom" }
 ]
