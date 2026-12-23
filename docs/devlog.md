@@ -94,3 +94,12 @@
 - Added a paid ECE GATE series with two 10-question tests and a free preview test, a CSE GATE series with two 10-question tests, and three free 10-question academic quiz series. Questions have four options, answer indexes, explanations, and topic tags.
 - Updated the content seed script to accept course seed files containing either one course object or an array of course objects. Updated the existing sample CSE course to reference the new `cse` branch slug.
 - Seeded the local MongoDB database successfully. Confirmed the branch, pass, ECE course, and test-series listings through the API in Postman.
+
+## Day 12: React frontend, authentication, and onboarding
+
+- Created the Vite React client with Tailwind CSS, React Router, Axios, and a responsive SkillSpace landing page inspired by the supplied UI reference.
+- Added the Axios client with credentialed requests, in-memory access-token handling, refresh and request retry, and logout handling when refresh fails.
+- Added the auth context for registration, login, logout, profile updates, session restoration, and loading state. Connected it to the existing authentication and profile API routes.
+- Added the navbar, protected role-based routes, loader, API error display, login and registration forms, onboarding form, and Not Found / Unauthorized pages. Branches, Roadmap, Passes, My Learning, and Admin pages are placeholders.
+- Fixed a missing `BookOpen` import that caused a blank home page and prevented duplicate refresh calls during startup in React Strict Mode.
+- Confirmed the client production build succeeds and manually verified that the home page loads and the login session persists after refresh.
