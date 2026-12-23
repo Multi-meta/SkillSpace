@@ -1,7 +1,8 @@
-const { validationResult } = require('express-validator');
+const { validationResult } = require("express-validator");
 
 module.exports = function validateRequest(req, res, next) {
   const errors = validationResult(req);
-  if (!errors.isEmpty()) return res.status(400).json({ message: errors.array()[0].msg });
+  if (!errors.isEmpty())
+    return res.status(400).json({ message: errors.array()[0].msg });
   next();
 };
