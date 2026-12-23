@@ -1,0 +1,1 @@
+export default function Loader({ label = 'Getting your space ready' }) { return <div className="grid min-h-[60vh] place-items-center"><div className="text-center"><span className="loader mx-auto"/><p className="mt-4 text-sm font-medium text-slate-500">{label}</p></div></div> }
