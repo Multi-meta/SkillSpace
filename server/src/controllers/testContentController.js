@@ -228,9 +228,9 @@ exports.listSeries = wrap(async (req, res) => {
 exports.getSeries = wrap(async (req, res) => {
   const series = await TestSeries.findOne({ slug: req.params.slug, status: 'published' }).populate('branch', 'name slug');
   if (!series) throw new ApiError(404, 'Test series not found');
-  const tests = await Test.find({ series: series._id }).sort({ order: 1 }).select('title durationMinutes isPreview');
+  const tests = await Test.find({ series: series._id }).sort({ order: 1 }).select('_id title durationMinutes isPreview');
   const ids = tests.map((test) => test._id);
   const counts = await Question.aggregate([{ $match: { test: { $in: ids } } }, { $group: { _id: '$test', count: { $sum: 1 } } }]);
   const countMap = new Map(counts.map((item) => [String(item._id), item.count]));
-  res.json({ series, tests: tests.map((test) => ({ title: test.title, durationMinutes: test.durationMinutes, questionCount: countMap.get(String(test._id)) || 0, isPreview: test.isPreview })) });
+  res.json({ series, tests: tests.map((test) => ({ _id: test._id, title: test.title, durationMinutes: test.durationMinutes, questionCount: countMap.get(String(test._id)) || 0, isPreview: test.isPreview })) });
 });

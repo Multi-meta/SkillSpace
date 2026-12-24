@@ -95,7 +95,17 @@ exports.startAttempt = wrap(async (req, res) => {
   const questions = await Question.find({ test: test._id }).select('_id').lean();
   if (!questions.length) throw new ApiError(400, 'This test has no questions');
   const now = new Date();
-  const attempt = await Attempt.create({ student: req.user.id, test: test._id, attemptNumber, startedAt: now, endsAt: new Date(now.getTime() + test.durationMinutes * 60000), questionOrder: shuffle(questions.map((q) => q._id)) });
+  let attempt;
+  try {
+    attempt = await Attempt.create({ student: req.user.id, test: test._id, attemptNumber, startedAt: now, endsAt: new Date(now.getTime() + test.durationMinutes * 60000), questionOrder: shuffle(questions.map((q) => q._id)) });
+  } catch (error) {
+    if (error.code !== 11000) throw error;
+    const concurrent = await Attempt.findOne({ student: req.user.id, test: test._id, status: 'in_progress' }).sort({ attemptNumber: -1 });
+    if (!concurrent) throw error;
+    await finishIfExpired(concurrent);
+    if (concurrent.status !== 'in_progress') throw error;
+    return res.json({ attemptId: concurrent._id, endsAt: concurrent.endsAt, serverTime: new Date(), questions: await questionsFor(concurrent.questionOrder) });
+  }
   res.status(201).json({ attemptId: attempt._id, endsAt: attempt.endsAt, serverTime: now, questions: await questionsFor(attempt.questionOrder) });
 });
 

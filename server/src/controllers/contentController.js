@@ -199,7 +199,7 @@ function groupCourses(courses) {
 exports.getBranchHub = wrap(async (req, res) => {
   const branch = await Branch.findOne({ slug: req.params.slug });
   if (!branch) throw new ApiError(404, 'Branch not found');
-  const projection = 'title slug accessType price category tags order';
+  const projection = 'title slug description accessType price category tags yearFrom yearTo order';
   const [local, common] = await Promise.all([
     Course.find({ branch: branch._id, status: 'published' }).select(projection).sort({ order: 1 }),
     Course.find({ branch: null, status: 'published' }).select(projection).sort({ order: 1 })

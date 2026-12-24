@@ -103,3 +103,13 @@
 - Added the navbar, protected role-based routes, loader, API error display, login and registration forms, onboarding form, and Not Found / Unauthorized pages. Branches, Roadmap, Passes, My Learning, and Admin pages are placeholders.
 - Fixed a missing `BookOpen` import that caused a blank home page and prevented duplicate refresh calls during startup in React Strict Mode.
 - Confirmed the client production build succeeds and manually verified that the home page loads and the login session persists after refresh.
+
+## Day 13: Browsing experience and test-taking UI
+
+- Added the home catalog sections for branch hubs, free academics, placement prep, GATE, and published Passes. Added branch directory search and live/coming-soon filters, branch hub category tabs and year filtering, course detail pages, and test-series list/detail pages.
+- Added shared branch, course, series, price, badge, tabs, and pagination components. Added a persistent Test Series link to desktop and mobile navigation.
+- Connected course preview playback and free enrollment to the access-aware lessons and enrollment APIs. Paid course and series pages show pass coverage and keep locked lesson videos hidden.
+- Connected test rows to the existing attempt API. Students can start/resume an attempt, answer and navigate questions, see the server-timed countdown, submit, and view score totals. Active questions do not expose correct answers.
+- Updated the public branch hub response with course descriptions and year ranges, and included test IDs in public test-series details for starting attempts.
+- Made simultaneous test-start requests idempotently resume the in-progress attempt, avoiding a duplicate-key error during React Strict Mode development startup.
+- Confirmed the client production build succeeds and manually checked the branch directory, course and series pages, test attempt flow, and UI navigation in Chrome.
