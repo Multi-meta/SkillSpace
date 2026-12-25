@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext'
 import Loader from '../components/Loader'
 import ErrorMessage, { apiError } from '../components/ErrorMessage'
 import { Badge, PriceTag } from '../components/Catalog'
+import useCheckout from '../hooks/useCheckout'
 
 export default function SeriesDetail() {
   const { slug } = useParams()
@@ -17,6 +18,7 @@ export default function SeriesDetail() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const checkoutState = useCheckout('testSeries', data?.series?._id)
 
   useEffect(() => {
     let active = true
@@ -54,14 +56,14 @@ export default function SeriesDetail() {
 
   return <main className="mx-auto max-w-5xl px-5 py-10 lg:px-8">
     <Link to="/test-series" className="inline-flex items-center gap-2 text-sm font-bold text-slate-500"><ArrowLeft size={16} /> All test series</Link>
-    <ErrorMessage message={error} />
+    <ErrorMessage message={error || checkoutState.message} />
     {series && <>
       <section className="mt-6 rounded-[28px] border border-slate-200 bg-white p-7 shadow-sm sm:p-10">
         <div className="flex flex-wrap items-start justify-between gap-5"><div>
           <div className="flex gap-2"><Badge>{series.category}</Badge>{series.accessType === 'free' ? <Badge tone="green">Free</Badge> : <Badge tone="amber">Paid</Badge>}</div>
           <h1 className="mt-4 text-3xl font-black tracking-tight">{series.title}</h1><p className="mt-4 max-w-3xl leading-7 text-slate-600">{series.description}</p>
         </div>
-        {series.accessType === 'free' ? (started ? <a href="#tests" className="btn-primary">Continue</a> : <button disabled={busy} onClick={start} className="btn-primary">{busy ? 'Starting…' : 'Start free'}</button>) : allowed ? <a href="#tests" className="btn-primary">Continue</a> : <button onClick={() => setError('Checkout will be available in Day 14.')} className="btn-primary">Unlock for <PriceTag price={series.price} /></button>}
+        {series.accessType === 'free' ? (started ? <a href="#tests" className="btn-primary">Continue</a> : <button disabled={busy} onClick={start} className="btn-primary">{busy ? 'Starting…' : 'Start free'}</button>) : allowed ? <a href="#tests" className="btn-primary">Continue</a> : <button disabled={checkoutState.busy} onClick={checkoutState.checkout} className="btn-primary">{checkoutState.busy ? 'Opening checkout…' : <>Unlock for <PriceTag price={series.price} /></>}</button>}
         </div>
       </section>
       {series.accessType === 'paid' && !allowed && <div className="mt-5 rounded-2xl border border-blue-100 bg-blue-50/70 p-5"><h2 className="font-extrabold">Included in</h2>{passes.length ? <div className="mt-3 flex flex-wrap gap-2">{passes.map(pass => <Badge key={pass._id}>{pass.name}</Badge>)}</div> : <p className="mt-2 text-sm text-slate-600">No published pass currently includes this series.</p>}</div>}

@@ -113,3 +113,12 @@
 - Updated the public branch hub response with course descriptions and year ranges, and included test IDs in public test-series details for starting attempts.
 - Made simultaneous test-start requests idempotently resume the in-progress attempt, avoiding a duplicate-key error during React Strict Mode development startup.
 - Confirmed the client production build succeeds and manually checked the branch directory, course and series pages, test attempt flow, and UI navigation in Chrome.
+
+## Day 14: Checkout, learning pages, and access-aware catalogs
+
+- Added the client Razorpay checkout flow for paid courses, test series, and Passes. The flow creates orders through the API, loads Razorpay Checkout once, verifies successful payments on the server, and reports popup dismissal and payment failures.
+- Added the Passes page with database-backed price, validity, coverage summaries, and active expiry dates. Added My Learning tabs for courses, test series, and Passes, with course progress and Pass expiry information.
+- Added the course player with server-filtered lesson access, preview playback, YouTube embeds and HTML5 video, lesson completion, saved last lesson, and progress display. Connected course and series Unlock buttons to checkout.
+- Updated course cards to show Paid or Access granted based on the access API. Updated branch hubs to render branch-assigned courses only; categories without courses show Coming soon instead of common-level courses from other branches.
+- Checked the local MongoDB data and access decision for the student account used during payment verification. The account has one paid course enrollment; the server allows that course and denies access to the other paid courses. No Pass enrollment was present.
+- Manually verified test-mode course and Pass checkout, payment popup dismissal, branch filtering, access labels, and the learning flow in the client. The progress API returns completion counts and last lesson but not completed lesson IDs, so previously completed lesson checkmarks cannot be restored after a reload.
