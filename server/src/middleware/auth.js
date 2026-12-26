@@ -9,7 +9,7 @@ function readUser(req) {
 
   try {
     const payload = jwt.verify(match[1], process.env.JWT_ACCESS_SECRET);
-    if (!payload.sub || !['student', 'admin'].includes(payload.role)) return null;
+    if (!payload.sub || !['student', 'teacher', 'admin'].includes(payload.role)) return null;
     return { id: payload.sub, role: payload.role };
   } catch {
     return null;

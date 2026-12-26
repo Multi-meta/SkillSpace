@@ -122,3 +122,14 @@
 - Updated course cards to show Paid or Access granted based on the access API. Updated branch hubs to render branch-assigned courses only; categories without courses show Coming soon instead of common-level courses from other branches.
 - Checked the local MongoDB data and access decision for the student account used during payment verification. The account has one paid course enrollment; the server allows that course and denies access to the other paid courses. No Pass enrollment was present.
 - Manually verified test-mode course and Pass checkout, payment popup dismissal, branch filtering, access labels, and the learning flow in the client. The progress API returns completion counts and last lesson but not completed lesson IDs, so previously completed lesson checkmarks cannot be restored after a reload.
+
+## Day 15: Personal roadmap, company tracks, and student profile
+
+- Replaced the roadmap placeholder with a personalized roadmap page backed by the Day 10 API. Students can use their saved branch, year, and goal or adjust the selectors; guests can preview a roadmap. Phases show access labels, course progress, next-step links, and Pass suggestions.
+- Added company track directory and detail pages, showing published courses and test series for each company tag.
+- Added the student dashboard and profile editor. Students can update their branch, year, and goal through `PATCH /api/me/profile`, then use those saved preferences on the roadmap. Added roadmap calls to action and navigation links.
+- Improved Pass details to list the specific published courses and test series covered by each Pass, with links from both the Pass catalog and My Learning.
+- Added test attempt history to My Learning, including individual attempt scores and a highest-score indicator. Active Pass-covered test series are also listed in My Learning. Updated the test-taking flow to support five total attempts while preserving each attempt record and score.
+- Added student, teacher, and admin login selection with server-side role verification against the Users collection. Registration remains student-only. Added password visibility toggles to login and registration forms.
+- Fixed a conflicting MongoDB update in mistake-note recording that could return an error after a test score had already been saved. Mistake-note failures no longer fail test submission.
+- Confirmed the client production build succeeds and the existing server Jest suite passes (18 tests across 3 suites). Manually checked the roadmap, profile update, Pass coverage, checkout access, test attempt history, and reattempt scoring flows.

@@ -6,7 +6,7 @@ const testSchema = new mongoose.Schema({
   durationMinutes: { type: Number, required: true, min: 1 },
   marksPerQuestion: { type: Number, default: 4, min: 0 },
   negativeMarks: { type: Number, default: 0, min: 0 },
-  allowedAttempts: { type: Number, default: 1, min: 1 },
+  allowedAttempts: { type: Number, default: 5, min: 5 },
   order: { type: Number, default: 0 },
   isPreview: { type: Boolean, default: false }
 }, { timestamps: true });

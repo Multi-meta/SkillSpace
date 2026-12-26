@@ -1,7 +1,7 @@
 {
   "title": "Sample DBMS Basics Quiz Series", "slug": "sample-dbms-basics", "description": "Sample/demo free quiz questions about introductory database management systems.",
   "branch": null, "category": "academics", "accessType": "free", "price": 0, "tags": ["dbms", "databases"], "companyTags": [], "yearFrom": 1, "yearTo": 4, "goals": [], "order": 2, "status": "published",
-  "tests": [{ "title": "Sample DBMS Basics Quiz", "durationMinutes": 20, "marksPerQuestion": 1, "negativeMarks": 0, "allowedAttempts": 1, "order": 1, "isPreview": false, "questions": [
+  "tests": [{ "title": "Sample DBMS Basics Quiz", "durationMinutes": 20, "marksPerQuestion": 1, "negativeMarks": 0, "allowedAttempts": 5, "order": 1, "isPreview": false, "questions": [
     { "text": "Which SQL statement is used to retrieve rows from a table?", "options": ["INSERT", "SELECT", "UPDATE", "DELETE"], "correctOption": 1, "explanation": "SELECT retrieves data from one or more tables.", "topic": "sql", "difficulty": "easy" },
     { "text": "In a relational table, what does a primary key identify?", "options": ["Each row uniquely", "Each column's data type", "The database server", "Only rows with null values"], "correctOption": 0, "explanation": "A primary key uniquely identifies each row in its table.", "topic": "keys", "difficulty": "easy" },
     { "text": "Which SQL clause filters rows before grouping?", "options": ["WHERE", "HAVING", "ORDER BY", "LIMIT"], "correctOption": 0, "explanation": "WHERE filters individual rows before grouping and aggregation.", "topic": "sql", "difficulty": "easy" },

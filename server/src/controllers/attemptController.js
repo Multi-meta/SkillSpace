@@ -12,6 +12,7 @@ const { recordMistakes } = require('../services/mistake.service');
 const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 const validId = (id) => mongoose.Types.ObjectId.isValid(id);
 const GRACE_MS = 5000;
+const MIN_ALLOWED_ATTEMPTS = 5;
 
 async function loadTest(id) {
   if (!validId(id)) throw new ApiError(400, 'Test id is invalid');
@@ -39,7 +40,11 @@ async function scoreAttempt(attempt, status, now = new Date()) {
   attempt.submittedAt = now;
   attempt.timeTakenSec = Math.max(0, Math.min(Math.floor((now - attempt.startedAt) / 1000), Math.floor((attempt.endsAt - attempt.startedAt) / 1000)));
   await attempt.save();
-  await recordMistakes(attempt);
+  try {
+    await recordMistakes(attempt);
+  } catch (error) {
+    console.error('Could not record mistake notes for submitted attempt:', error);
+  }
   cache.clear(`leaderboard:${attempt.test}`);
   return attempt;
 }
@@ -77,7 +82,31 @@ exports.getTest = wrap(async (req, res) => {
     Question.countDocuments({ test: test._id }),
     Attempt.countDocuments({ student: req.user.id, test: test._id })
   ]);
-  res.json({ test: { _id: test._id, title: test.title, durationMinutes: test.durationMinutes, marksPerQuestion: test.marksPerQuestion, negativeMarks: test.negativeMarks, questionCount, myAttemptsCount } });
+  res.json({ test: { _id: test._id, title: test.title, durationMinutes: test.durationMinutes, marksPerQuestion: test.marksPerQuestion, negativeMarks: test.negativeMarks, questionCount, maxScore: questionCount * test.marksPerQuestion, myAttemptsCount, allowedAttempts: Math.max(MIN_ALLOWED_ATTEMPTS, Number(test.allowedAttempts) || 1) } });
+});
+
+exports.myAttempts = wrap(async (req, res) => {
+  const attempts = await Attempt.find({ student: req.user.id })
+    .sort({ createdAt: -1 })
+    .populate({ path: 'test', select: 'title series marksPerQuestion', populate: { path: 'series', select: 'title slug' } })
+    .lean();
+  const testIds = attempts.filter((attempt) => attempt.test).map((attempt) => attempt.test._id);
+  const questionCounts = await Question.aggregate([{ $match: { test: { $in: testIds } } }, { $group: { _id: '$test', count: { $sum: 1 } } }]);
+  const countByTest = new Map(questionCounts.map((row) => [String(row._id), row.count]));
+  res.json({ attempts: attempts.filter((attempt) => attempt.test).map((attempt) => ({
+    _id: attempt._id,
+    attemptNumber: attempt.attemptNumber,
+    status: attempt.status,
+    score: attempt.score,
+    correct: attempt.correct,
+    wrong: attempt.wrong,
+    unanswered: attempt.unanswered,
+    startedAt: attempt.startedAt,
+    submittedAt: attempt.submittedAt,
+    timeTakenSec: attempt.timeTakenSec,
+    test: { _id: attempt.test._id, title: attempt.test.title, maxScore: (countByTest.get(String(attempt.test._id)) || 0) * (attempt.test.marksPerQuestion || 0) },
+    series: attempt.test.series ? { title: attempt.test.series.title, slug: attempt.test.series.slug } : null
+  })) });
 });
 
 exports.startAttempt = wrap(async (req, res) => {
@@ -91,7 +120,8 @@ exports.startAttempt = wrap(async (req, res) => {
     }
   }
   const attemptNumber = (await Attempt.countDocuments({ student: req.user.id, test: test._id })) + 1;
-  if (attemptNumber > test.allowedAttempts) throw new ApiError(403, 'Allowed attempts have been used');
+  const allowedAttempts = Math.max(MIN_ALLOWED_ATTEMPTS, Number(test.allowedAttempts) || 1);
+  if (attemptNumber > allowedAttempts) throw new ApiError(403, 'Allowed attempts have been used');
   const questions = await Question.find({ test: test._id }).select('_id').lean();
   if (!questions.length) throw new ApiError(400, 'This test has no questions');
   const now = new Date();
@@ -153,7 +183,8 @@ exports.submitAttempt = wrap(async (req, res) => {
     const late = Date.now() > new Date(attempt.endsAt).getTime() + GRACE_MS;
     await scoreAttempt(attempt, late ? 'expired' : 'submitted');
   }
-  res.json({ attemptId: attempt._id, status: attempt.status, score: attempt.score, correct: attempt.correct, wrong: attempt.wrong, unanswered: attempt.unanswered, submittedAt: attempt.submittedAt, timeTakenSec: attempt.timeTakenSec });
+  const best = await Attempt.findOne({ student: req.user.id, test: attempt.test, status: { $in: ['submitted', 'expired'] } }).sort({ score: -1 }).select('score').lean();
+  res.json({ attemptId: attempt._id, status: attempt.status, score: attempt.score, currentScore: best?.score ?? attempt.score, correct: attempt.correct, wrong: attempt.wrong, unanswered: attempt.unanswered, submittedAt: attempt.submittedAt, timeTakenSec: attempt.timeTakenSec });
 });
 
 exports.getAttempt = wrap(async (req, res) => {

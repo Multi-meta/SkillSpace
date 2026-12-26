@@ -11,8 +11,8 @@ async function recordMistakes(attempt) {
     if (!question || question.correctOption === answer.selectedOption) continue;
     await MistakeNote.findOneAndUpdate({ student: attempt.student, question: question._id }, {
       $set: { test: attempt.test, topic: question.topic || 'general', lastSelectedOption: answer.selectedOption },
-      $inc: { timesWrong: 1 }, $setOnInsert: { reviewed: false, timesWrong: 0 }
-    }, { upsert: true, new: true, setDefaultsOnInsert: true });
+      $inc: { timesWrong: 1 }, $setOnInsert: { reviewed: false }
+    }, { upsert: true, new: true, setDefaultsOnInsert: false });
   }
 }
 module.exports = { recordMistakes };

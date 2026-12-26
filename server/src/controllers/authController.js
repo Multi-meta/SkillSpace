@@ -45,7 +45,7 @@ const register = asyncHandler(async (req, res) => {
 const login = asyncHandler(async (req, res) => {
   checkValidation(req);
 
-  const { email, password } = req.body;
+  const { email, password, role } = req.body;
   const user = await User.findOne({ email }).select('+password');
   if (!user || !(await bcrypt.compare(password, user.password))) {
     throw new ApiError(401, 'Invalid email or password');
@@ -53,6 +53,9 @@ const login = asyncHandler(async (req, res) => {
 
   if (user.status === 'blocked') {
     throw new ApiError(403, 'Your account is blocked. Please contact support.');
+  }
+  if (user.role !== role) {
+    throw new ApiError(403, 'The selected login role does not match this account. Choose the correct role and try again.');
   }
 
   const accessToken = createAccessToken(user);

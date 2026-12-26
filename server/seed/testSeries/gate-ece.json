@@ -5,7 +5,7 @@
   "branch": "ece", "category": "gate", "accessType": "paid", "price": 49900,
   "tags": ["gate", "ece"], "companyTags": [], "yearFrom": 3, "yearTo": 4, "goals": ["higher_studies"], "order": 1, "status": "published",
   "tests": [
-    { "title": "Sample ECE Test 1", "durationMinutes": 20, "marksPerQuestion": 2, "negativeMarks": 0.5, "allowedAttempts": 1, "order": 1, "isPreview": true, "questions": [
+    { "title": "Sample ECE Test 1", "durationMinutes": 20, "marksPerQuestion": 2, "negativeMarks": 0.5, "allowedAttempts": 5, "order": 1, "isPreview": true, "questions": [
       { "text": "For an ideal inverting op-amp with Rf = 20 kΩ and Rin = 5 kΩ, what is the voltage gain?", "options": ["-4", "-0.25", "4", "5"], "correctOption": 0, "explanation": "The inverting gain is -Rf/Rin = -20/5 = -4.", "topic": "analog", "difficulty": "easy" },
       { "text": "A sinusoid has frequency 1 kHz. What is its period?", "options": ["1 ms", "10 ms", "100 ms", "1 s"], "correctOption": 0, "explanation": "Period T = 1/f = 1/1000 s = 1 ms.", "topic": "signals", "difficulty": "easy" },
       { "text": "Which Boolean expression is equivalent to A + A'B?", "options": ["A + B", "AB", "A' + B", "A'B"], "correctOption": 0, "explanation": "Using X + YZ = (X + Y)(X + Z), A + A'B = (A + A')(A + B) = A + B.", "topic": "digital", "difficulty": "medium" },
@@ -17,7 +17,7 @@
       { "text": "For a real-valued signal x(t), which Fourier transform property relates X(-f) to X(f)?", "options": ["X(-f) = X*(f)", "X(-f) = -X(f)", "X(-f) = X(f) always", "X(-f) = 0"], "correctOption": 0, "explanation": "The Fourier transform of a real signal has conjugate symmetry: X(-f) = X*(f).", "topic": "signals", "difficulty": "hard" },
       { "text": "In a common-emitter BJT amplifier operating in its active region, the output voltage is typically what relative to the input voltage?", "options": ["In phase", "180 degrees out of phase", "Always zero", "90 degrees out of phase"], "correctOption": 1, "explanation": "A common-emitter voltage amplifier inverts the signal, producing an approximately 180-degree phase shift.", "topic": "analog", "difficulty": "medium" }
     ] },
-    { "title": "Sample ECE Test 2", "durationMinutes": 20, "marksPerQuestion": 2, "negativeMarks": 0.5, "allowedAttempts": 1, "order": 2, "isPreview": false, "questions": [
+    { "title": "Sample ECE Test 2", "durationMinutes": 20, "marksPerQuestion": 2, "negativeMarks": 0.5, "allowedAttempts": 5, "order": 2, "isPreview": false, "questions": [
       { "text": "What is the output of a 2-input AND gate when its inputs are 1 and 0?", "options": ["0", "1", "Undefined", "High impedance"], "correctOption": 0, "explanation": "An AND gate outputs 1 only when both inputs are 1.", "topic": "digital", "difficulty": "easy" },
       { "text": "A 1 kΩ resistor carries 2 mA. What is the voltage across it?", "options": ["0.5 V", "2 V", "20 V", "2000 V"], "correctOption": 1, "explanation": "Ohm's law gives V = IR = 0.002 A × 1000 Ω = 2 V.", "topic": "networks", "difficulty": "easy" },
       { "text": "For an ideal capacitor, what is the impedance magnitude at angular frequency ω?", "options": ["ωC", "1/(ωC)", "ω/C", "C/ω"], "correctOption": 1, "explanation": "Capacitor impedance is 1/(jωC), whose magnitude is 1/(ωC).", "topic": "networks", "difficulty": "medium" },

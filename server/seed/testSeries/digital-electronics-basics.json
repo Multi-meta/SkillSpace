@@ -1,7 +1,7 @@
 {
   "title": "Sample Digital Electronics Basics Quiz Series", "slug": "sample-digital-electronics-basics", "description": "Sample/demo free quiz questions about introductory digital electronics.",
   "branch": null, "category": "academics", "accessType": "free", "price": 0, "tags": ["digital-electronics", "logic-design"], "companyTags": [], "yearFrom": 1, "yearTo": 2, "goals": [], "order": 3, "status": "published",
-  "tests": [{ "title": "Sample Digital Electronics Quiz", "durationMinutes": 20, "marksPerQuestion": 1, "negativeMarks": 0, "allowedAttempts": 1, "order": 1, "isPreview": false, "questions": [
+  "tests": [{ "title": "Sample Digital Electronics Quiz", "durationMinutes": 20, "marksPerQuestion": 1, "negativeMarks": 0, "allowedAttempts": 5, "order": 1, "isPreview": false, "questions": [
     { "text": "What is the decimal value of binary 1010?", "options": ["8", "9", "10", "12"], "correctOption": 2, "explanation": "1010₂ = 1×8 + 0×4 + 1×2 + 0×1 = 10.", "topic": "number-systems", "difficulty": "easy" },
     { "text": "What is the output of an OR gate for inputs 0 and 1?", "options": ["0", "1", "Undefined", "Depends on clock"], "correctOption": 1, "explanation": "An OR gate outputs 1 when at least one input is 1.", "topic": "logic-gates", "difficulty": "easy" },
     { "text": "What is the output of a NOT gate when its input is 1?", "options": ["0", "1", "2", "Undefined"], "correctOption": 0, "explanation": "A NOT gate produces the complement of its input.", "topic": "logic-gates", "difficulty": "easy" },

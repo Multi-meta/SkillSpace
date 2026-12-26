@@ -38,7 +38,8 @@ router.post('/register', [
 
 router.post('/login', [
   body('email').isEmail().normalizeEmail().withMessage('A valid email is required'),
-  body('password').isString().notEmpty().withMessage('Password is required')
+  body('password').isString().notEmpty().withMessage('Password is required'),
+  body('role').isIn(['student', 'teacher', 'admin']).withMessage('Select Student, Teacher, or Admin to log in')
 ], login);
 
 router.post('/refresh', refresh);

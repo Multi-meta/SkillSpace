@@ -7,6 +7,6 @@ const router = express.Router();
 router.use(protect, allowRoles('admin'));
 router.get('/payments', [query('status').optional().isIn(['created', 'paid', 'failed']), query('from').optional().isISO8601(), query('to').optional().isISO8601(), query('page').optional().isInt({ min: 1 }), query('limit').optional().isInt({ min: 1, max: 100 }), validate], controller.payments);
 router.get('/stats', controller.stats);
-router.get('/users', [query('search').optional().isString().trim().isLength({ max: 100 }), query('role').optional().isIn(['student', 'admin']), query('page').optional().isInt({ min: 1 }), query('limit').optional().isInt({ min: 1, max: 100 }), validate], controller.users);
+router.get('/users', [query('search').optional().isString().trim().isLength({ max: 100 }), query('role').optional().isIn(['student', 'teacher', 'admin']), query('page').optional().isInt({ min: 1 }), query('limit').optional().isInt({ min: 1, max: 100 }), validate], controller.users);
 router.patch('/users/:id/block', [param('id').isMongoId(), validate], controller.toggleUserBlock);
 module.exports = router;

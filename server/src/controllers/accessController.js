@@ -12,21 +12,23 @@ const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).cat
 const models = { course: Course, testSeries: TestSeries };
 const categories = ['academics', 'placement', 'gate', 'psu', 'bridge'];
 
-async function coverSummary(pass) {
+async function coverDetails(pass) {
   const summary = Object.fromEntries(categories.map((c) => [c, { courses: 0, testSeries: 0 }]));
-  const [courses, series] = await Promise.all([Course.find({ status: 'published' }).populate('branch', 'slug').lean(), TestSeries.find({ status: 'published' }).populate('branch', 'slug').lean()]);
-  for (const item of courses) if (passCoversItem(pass, 'course', item)) summary[item.category].courses++;
-  for (const item of series) if (passCoversItem(pass, 'testSeries', item)) summary[item.category].testSeries++;
-  return summary;
+  const [courses, series] = await Promise.all([Course.find({ status: 'published' }).populate('branch', 'name slug').lean(), TestSeries.find({ status: 'published' }).populate('branch', 'name slug').lean()]);
+  const includedCourses = courses.filter((item) => passCoversItem(pass, 'course', item)).map((item) => ({ _id: item._id, title: item.title, slug: item.slug, category: item.category, branch: item.branch?.name || 'Common' }));
+  const includedSeries = series.filter((item) => passCoversItem(pass, 'testSeries', item)).map((item) => ({ _id: item._id, title: item.title, slug: item.slug, category: item.category, branch: item.branch?.name || 'Common' }));
+  for (const item of includedCourses) summary[item.category].courses++;
+  for (const item of includedSeries) summary[item.category].testSeries++;
+  return { summary, included: { courses: includedCourses, testSeries: includedSeries } };
 }
 exports.listPasses = wrap(async (req, res) => {
   const passes = await Pass.find({ status: 'published' }).sort({ order: 1, name: 1 }).lean();
-  res.json({ passes: await Promise.all(passes.map(async (p) => ({ ...p, summary: await coverSummary(p) }))) });
+  res.json({ passes: await Promise.all(passes.map(async (p) => ({ ...p, ...(await coverDetails(p)) }))) });
 });
 exports.getPass = wrap(async (req, res) => {
   const pass = await Pass.findOne({ slug: req.params.slug, status: 'published' }).lean();
   if (!pass) throw new ApiError(404, 'Pass not found');
-  res.json({ pass: { ...pass, summary: await coverSummary(pass) } });
+  res.json({ pass: { ...pass, ...(await coverDetails(pass)) } });
 });
 exports.adminPasses = wrap(async (req, res) => res.json({ passes: await Pass.find().sort({ order: 1, createdAt: -1 }) }));
 exports.createPass = wrap(async (req, res) => { const pass = await Pass.create(req.body); await logAction({ actor: req.user.id, action: 'pass.created', entityType: 'Pass', entityId: pass._id }); res.status(201).json({ pass }); });
